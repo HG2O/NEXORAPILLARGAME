@@ -1,0 +1,8 @@
+.gradle/
+.gradle-bootstrap/
+build/
+bin/
+out/
+.idea/
+*.iml
+*.log

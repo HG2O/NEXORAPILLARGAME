@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+set -eu
+DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+BOOT_DIR="$DIR/.gradle-bootstrap"
+GRADLE_VERSION="8.10.2"
+DIST_DIR="$BOOT_DIR/gradle-$GRADLE_VERSION"
+ZIP_PATH="$BOOT_DIR/gradle-$GRADLE_VERSION-bin.zip"
+DEFAULT_JAVA_21="$HOME/.jdks/corretto-21.0.10"
+
+if [ -n "${ORICUBE_GRADLE_JAVA_HOME:-}" ]; then
+  export JAVA_HOME="$ORICUBE_GRADLE_JAVA_HOME"
+elif [ -x "$DEFAULT_JAVA_21/bin/java" ]; then
+  export JAVA_HOME="$DEFAULT_JAVA_21"
+fi
+
+if [ -n "${JAVA_HOME:-}" ]; then
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
+
+case "${GRADLE_OPTS:-}" in
+  *--enable-native-access*) ;;
+  "") export GRADLE_OPTS="--enable-native-access=ALL-UNNAMED" ;;
+  *) export GRADLE_OPTS="$GRADLE_OPTS --enable-native-access=ALL-UNNAMED" ;;
+esac
+
+if [ ! -x "$DIST_DIR/bin/gradle" ]; then
+  echo "[ORICUBE] Gradle $GRADLE_VERSION not found, downloading..."
+  mkdir -p "$BOOT_DIR"
+  if command -v curl >/dev/null 2>&1; then
+    curl -L "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip" -o "$ZIP_PATH"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "$ZIP_PATH" "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+  else
+    echo "curl or wget is required to download Gradle." >&2
+    exit 1
+  fi
+  unzip -oq "$ZIP_PATH" -d "$BOOT_DIR"
+fi
+
+exec "$DIST_DIR/bin/gradle" "$@"

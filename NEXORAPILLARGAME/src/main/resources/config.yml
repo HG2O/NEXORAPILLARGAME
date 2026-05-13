@@ -1,0 +1,77 @@
+mode-id: oricubepillar
+min-players: 2
+max-players: 8
+
+freeze-seconds: 2
+item-interval-seconds: 3
+countdown-seconds: 10
+restart-delay-seconds: 10
+max-game-seconds: 300
+sudden-death-seconds: 60
+kill-credit-window-seconds: 15
+
+world: world
+elimination-y: 60
+
+center:
+  x: 0.5
+  y: 120.0
+  z: 0.5
+
+general-spawn:
+  x: 0.5
+  y: 100.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+pillar:
+  spacing: 8.0
+  height: 18
+  top-y-offset: 0
+
+arena-cleanup:
+  extra-radius: 20
+  min-y-offset: 30
+  max-y-offset: 20
+
+messages:
+  prefix: "&6&lORI&f&lCUBE &8> &f"
+  waiting-actionbar: "&8[&6&lORI&f&lCUBE&8] &fEn attente &8- &6%current%&8/&f%max%"
+  countdown: "&fLa partie demarre dans &6%seconds%s&f."
+  start: "&aLa partie commence, bonne chance !"
+  sudden-death: "&c&lMORT SUBITE"
+  sudden-death-subtitle: "&fPlus qu'une minute pour finir la partie"
+  no-winner: "&cAucun gagnant sur cette partie."
+  not-enough: "&cPas assez de joueurs pour demarrer la partie."
+  eliminated: "&cTu es elimine de la partie."
+  winner: "&6%player% &fa remporte la partie !"
+  kick-reason: "&cFin de partie"
+
+scoreboard:
+  title: "&6&lORI&f&lCUBE"
+  sudden-death-title: "&c&lMORT SUBITE"
+  winner-title: "&6&lVICTOIRE"
+  no-winner-title: "&c&lMATCH NUL"
+
+item-blacklist:
+  - AIR
+  - BEDROCK
+  - BARRIER
+  - COMMAND_BLOCK
+  - CHAIN_COMMAND_BLOCK
+  - REPEATING_COMMAND_BLOCK
+  - COMMAND_BLOCK_MINECART
+  - STRUCTURE_BLOCK
+  - STRUCTURE_VOID
+  - JIGSAW
+  - LIGHT
+  - DEBUG_STICK
+  - KNOWLEDGE_BOOK
+  - END_PORTAL_FRAME
+  - END_PORTAL
+  - NETHER_PORTAL
+  - SPAWNER
+  - PLAYER_HEAD
+  - PLAYER_WALL_HEAD
+  - MOVING_PISTON

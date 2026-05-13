@@ -1,0 +1,14 @@
+name: OricubePillargame
+main: fr.nexora.pillargame.PillarGamePlugin
+version: 1.0
+api-version: '1.21'
+depend: [OricubeCore]
+
+commands:
+  pgforcestart:
+    description: Force le demarrage de la partie Pillar.
+    usage: /pgforcestart
+    permission: oricube.staff
+permissions:
+  oricube.staff:
+    default: op
